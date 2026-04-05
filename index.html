@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Shirt Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <header class="navbar">
+    <div class="nav-logo">MYSTORE</div>
+    <div class="nav-cart">
+      🛒 Cart: <span id="cart-count">0</span> item(s)
+    </div>
+  </header>
+
+ 
+  <main class="product-container">
+
+    
+    <section class="product-images">
+
+      
+      <div class="main-image-box">
+        <img id="main-image" src="shirt1.jpg" alt="Main Product Image" />
+      </div>
+
+      
+      <div class="thumbnails">
+        <img src="shirt1.jpg" alt="Shirt 1" onclick="changeImage('shirt1.jpg')" class="thumb active-thumb" />
+        <img src="shirt2.jpg" alt="Shirt 2" onclick="changeImage('shirt2.jpg')" class="thumb" />
+        <img src="shirt3.jpg" alt="Shirt 3" onclick="changeImage('shirt3.jpg')" class="thumb" />
+        <img src="shirt4.jpg" alt="Shirt 4" onclick="changeImage('shirt4.jpg')" class="thumb" />
+      </div>
+
+    </section>
+
+    
+    <section class="product-details">
+
+      <p class="product-label">LIMITED DROP</p>
+      <h1 class="product-name">Illcity Graphic Tee</h1>
+      <p class="product-price">₱ 799.00</p>
+      <p class="product-description">
+        Premium quality streetwear shirt. Soft 100% cotton fabric with bold graphic print.
+        Perfect for everyday wear. Available in multiple sizes.
+      </p>
+
+      
+      <div class="option-group">
+        <label for="size-select">Select Size:</label>
+        <div class="size-buttons">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn selected" onclick="selectSize(this)">L</button>
+          <button class="size-btn" onclick="selectSize(this)">XL</button>
+          <button class="size-btn" onclick="selectSize(this)">XXL</button>
+        </div>
+        <p class="selected-size-text">Selected: <span id="selected-size">L</span></p>
+      </div>
+
+     
+      <div class="option-group">
+        <label>Quantity:</label>
+        <div class="quantity-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span id="qty-display">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      
+      <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart 🛒</button>
+
+      <p id="cart-message" class="cart-message"></p>
+
+    </section>
+
+  </main>
+
+  
+  <section class="tabs-section">
+
+    <div class="tab-buttons">
+      <button class="tab-btn active-tab" onclick="showTab('description')">Description</button>
+      <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+    </div>
+
+    
+    <div id="tab-description" class="tab-content active-content">
+      <h3>Product Description</h3>
+      <p>This shirt is part of our latest streetwear collection. Made from high-quality cotton, it features a relaxed fit perfect for any casual occasion. The bold graphic print is screen-printed for long-lasting quality.</p>
+      <ul>
+        <li>100% Cotton</li>
+        <li>Relaxed / Oversized Fit</li>
+        <li>Screen Printed Graphic</li>
+        <li>Machine Washable</li>
+        <li>Made in the Philippines 🇵🇭</li>
+      </ul>
+    </div>
+
+    <div id="tab-reviews" class="tab-content">
+      <h3>Customer Reviews</h3>
+
+      <div class="review-card">
+        <p class="review-author">⭐⭐⭐⭐⭐ — Juan D.</p>
+        <p>"Super ganda ng shirt! Talagang worth it. Fits perfectly and the print is very clean."</p>
+      </div>
+
+      <div class="review-card">
+        <p class="review-author">⭐⭐⭐⭐⭐ — Maria S.</p>
+        <p>"Love the quality! Ordered size M and it fits just right. Will order again!"</p>
+      </div>
+
+      <div class="review-card">
+        <p class="review-author">⭐⭐⭐⭐ — Carlo R.</p>
+        <p>"Solid shirt, nakakataba ng puso yung design. Fast delivery din!"</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 MyStore. All rights reserved.</p>
+  </footer>
+
+ 
+  <script src="script.js"></script>
+
+ 
+  <script>
+    
+    function changeImage(src) {
+      document.getElementById('main-image').src = src;
+
+    
+      let thumbs = document.querySelectorAll('.thumb');
+      thumbs.forEach(t => t.classList.remove('active-thumb'));
+
+      event.target.classList.add('active-thumb');
+    }
+
+    
+    let selectedSize = 'L';
+
+    function selectSize(btn) {
+      
+      let allBtns = document.querySelectorAll('.size-btn');
+      allBtns.forEach(b => b.classList.remove('selected'));
+
+      
+      btn.classList.add('selected');
+
+  
+      selectedSize = btn.textContent;
+      document.getElementById('selected-size').textContent = selectedSize;
+    }
+
+    
+    let quantity = 1;
+
+    function changeQty(change) {
+      quantity += change;
+      if (quantity < 1) quantity = 1;    // Minimum is 1
+      if (quantity > 99) quantity = 99;  // Maximum is 99
+      document.getElementById('qty-display').textContent = quantity;
+    }
+
+
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount += quantity;
+      document.getElementById('cart-count').textContent = cartCount;
+
+      
+      let msg = document.getElementById('cart-message');
+      msg.textContent = `✅ Added ${quantity} x Size ${selectedSize} to cart!`;
+      msg.style.display = 'block';
+
+      
+      setTimeout(() => {
+        msg.style.display = 'none';
+      }, 3000);
+    }
+
+    
+    function showTab(tabName) {
+      // Hide all tab contents
+      let allTabs = document.querySelectorAll('.tab-content');
+      allTabs.forEach(tab => tab.classList.remove('active-content'));
+
+  
+      let allTabBtns = document.querySelectorAll('.tab-btn');
+      allTabBtns.forEach(btn => btn.classList.remove('active-tab'));
+
+    
+      document.getElementById('tab-' + tabName).classList.add('active-content');
+
+    
+      event.target.classList.add('active-tab');
+    }
+  </script>
+
+</body>
+</html>
